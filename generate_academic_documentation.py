@@ -247,6 +247,7 @@ def build_academic_documentation():
     meta_headers = ["Academic Project Attribute", "Detailed Institutional Specification"]
     meta_data = [
         ["Project Title", "ELEVÉ Clothing Store (Luxury Apparel E-Commerce)"],
+        ["Group No. & Semester", "Group No. 10 — IMCA Sem 5 (Integrated MCA)"],
         ["Course & Degree", "MCA (Integrated) — Master of Computer Applications"],
         ["Department & Institute", "Dept. of Computer Applications, LJICA, LJKU, Ahmedabad"],
         ["Curated Merchandising Scope", "Strictly Curated Apparel: Men, Women, Kids (29 Verified Products, Zero Footwear)"],
@@ -261,9 +262,9 @@ def build_academic_documentation():
     doc.add_paragraph("GROUP MEMBERS & ROLE ALLOCATION", style='Normal').runs[0].font.bold = True
     team_headers = ["Div / Roll No.", "Student Name", "Assigned Project Role", "Core Responsibilities"]
     team_data = [
-        ["E-01", "Harsh Agechaniya", "Documentation Lead & QA Analyst", "SRS authoring, UML diagrams, test verification, data dictionary"],
         ["E-10", "Mit Dodiya", "Backend Developer & Database Designer", "MySQL schema, PDO secure architecture, REST APIs, order engine"],
-        ["H-11", "Jaimisha Chunara", "Frontend Developer & UI/UX Designer", "Luxury UI/UX, responsive views, cart/wishlist drawers, admin panel"]
+        ["H-11", "Jaimisha Chunara", "Frontend Developer & UI/UX Designer", "Luxury UI/UX, responsive views, cart/wishlist drawers, admin panel"],
+        ["E-02", "Harsh Agechaniya", "Documentation Lead & QA Analyst", "SRS authoring, UML diagrams, test verification, data dictionary"]
     ]
     build_table(team_headers, team_data, col_widths=[1.1, 1.6, 1.8, 2.0])
 
@@ -275,10 +276,10 @@ def build_academic_documentation():
     add_h1("CERTIFICATE OF ORIGINALITY")
     doc.add_paragraph(
         "This is to certify that the project report entitled 'ELEVÉ CLOTHING STORE: A Full-Stack Luxury Apparel & Streetwear "
-        "E-Commerce Web Application' submitted by Harsh Agechaniya (Roll No: E-01), Mit Dodiya (Roll No: E-10), and Jaimisha Chunara "
-        "(Roll No: H-11) in partial fulfillment of the requirements for the award of the degree of Master of Computer Applications (Integrated) "
-        "of Lok Jagruti Kendra University (LJKU), Ahmedabad, is a bonafide record of authentic software engineering work carried out by them "
-        "under my guidance and supervision."
+        "E-Commerce Web Application' submitted by Group No. 10 — Mit Dodiya (Roll No: E-10), Jaimisha Chunara (Roll No: H-11), "
+        "and Harsh Agechaniya (Roll No: E-02) in partial fulfillment of the requirements for the award of the degree of Master of "
+        "Computer Applications (Integrated) (IMCA Sem 5) of Lok Jagruti Kendra University (LJKU), Ahmedabad, is a bonafide record "
+        "of authentic software engineering work carried out by them under my guidance and supervision."
     )
     doc.add_paragraph(
         "The software architecture, database schemas, responsive interfaces, administrative controls, and system documentation "
@@ -330,10 +331,10 @@ def build_academic_documentation():
 
     p_ack_names = doc.add_paragraph()
     p_ack_names.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p_ack_names.add_run("Harsh Agechaniya (Div-Roll: E-01)\n").font.bold = True
     p_ack_names.add_run("Mit Dodiya (Div-Roll: E-10)\n").font.bold = True
     p_ack_names.add_run("Jaimisha Chunara (Div-Roll: H-11)\n").font.bold = True
-    p_ack_names.add_run("MCA (Integrated) — Academic Year 2024–2028\nLok Jagruti Kendra University (LJKU)")
+    p_ack_names.add_run("Harsh Agechaniya (Div-Roll: E-02)\n").font.bold = True
+    p_ack_names.add_run("Group No. 10 — IMCA Sem 5 (2024–2028)\nLok Jagruti Kendra University (LJKU)")
 
     doc.add_page_break()
 
@@ -342,14 +343,16 @@ def build_academic_documentation():
     # =========================================================================
     add_h1("TABLE OF CONTENTS")
     toc_data = [
-        ["1.", "INTRODUCTION & PROJECT OVERVIEW", "1.1 Existing Systems | 1.2 Need for New System | 1.3 Objectives | 1.4 Problem Definition | 1.5 Core Modules | 1.6 Project Profile | 1.7 Assumptions | 1.8 Advantages & Scope"],
-        ["2.", "PROJECT MANAGEMENT & PLANNING", "2.1 Team Structure & Role Allocation | 2.2 Agile Sprints & 16-Week Implementation Timeline (Gantt Chart)"],
-        ["3.", "REQUIREMENT DETERMINATION & ANALYSIS", "3.1 Requirement Gathering Methodology | 3.2 Targeted User Personas | 3.3 Functional Requirements (FR-01 to FR-07) | 3.4 Non-Functional Requirements"],
-        ["4.", "SYSTEM DESIGN & ARCHITECTURE", "4.1 3-Tier Enterprise Architecture | 4.2 Use Case Modeling & Flow of Events | 4.3 Domain Class Modeling | 4.4 UML Activity Diagram | 4.5 Data Dictionary (14 Relational Tables)"],
+        ["1.", "INTRODUCTION & PROJECT OVERVIEW", "1.1 Existing System | 1.2 Need for the New System | 1.3 Objective of the New System | 1.4 Problem Definition | 1.5 Scope of the Project & Core Components | 1.6 Project Profile | 1.7 Assumptions and Constraints | 1.8 Advantages and Limitations of the Proposed System"],
+        ["2.", "PROJECT MANAGEMENT & PLANNING", "2.1 Team Structure & Role Allocation | 2.2 Proposed Timeline & 16-Week Agile Sprints (Gantt Chart)"],
+        ["3.", "REQUIREMENT DETERMINATION & ANALYSIS", "3.1 Requirement Determination | 3.2 Targeted Users | 3.3 Functional Requirements (FR-01 to FR-07) | 3.4 Non-Functional Requirements (NFR-01 to NFR-04)"],
+        ["4.", "SYSTEM DESIGN & ARCHITECTURE", "4.1 System Architecture Diagram | 4.2 Use Case Diagram & Actor Specifications | 4.3 Class Diagram & Domain Entities | 4.4 Interaction / Sequence Diagram | 4.5 Activity Diagram & Order Pipeline | 4.6 Comprehensive Data Dictionary (15 Relational Tables)"],
         ["5.", "DEVELOPMENT & IMPLEMENTATION", "5.1 Agile Sprint Review | 5.2 Coding Standards & Security | 5.3 Curated Catalog (29 Items, 0 Footwear) | 5.4 Key Algorithms | 5.5 Visual Implementation Walkthrough (15 Screenshots & Details)"],
-        ["6.", "SOFTWARE TESTING & QUALITY ASSURANCE", "6.1 Testing Methodology | 6.2 Test Case Matrix & Validation (10 Critical Tests) | 6.3 Security Verification"],
+        ["6.", "SOFTWARE TESTING & QUALITY ASSURANCE", "6.1 Testing Methodology | 6.2 Formal Test Case Matrix (10 Critical Tests) | 6.3 Security Verification"],
         ["7.", "DEPLOYMENT & MAINTENANCE", "7.1 Local XAMPP Environment (Apache, PHP, MySQL) | 7.2 Database Self-Healing Migration | 7.3 Git Version Control Workflow"],
-        ["8.", "CONCLUSION & FUTURE ENHANCEMENTS", "8.1 Key Milestones | 8.2 Academic Competency Review | 8.3 Future Enhancements | References & Citations"]
+        ["8.", "PROPOSED ENHANCEMENTS", "8.1 Future Architectural Roadmap | 8.2 Detailed Feature Enhancements"],
+        ["9.", "CONCLUSION", "9.1 Key Project Milestones Achieved | 9.2 Academic Learning Outcomes | 9.3 Final System Summary"],
+        ["10.", "BIBLIOGRAPHY & REFERENCES", "10.1 Technical Standards, Documentation & Academic References"]
     ]
     build_table(["Chapter", "Topic Title", "Detailed Content Breakdown"], toc_data, col_widths=[0.8, 2.5, 3.2])
 
@@ -358,8 +361,10 @@ def build_academic_documentation():
     lof_data = [
         ["Figure 2.1", "Project Implementation Gantt Chart (16-Week Agile Sprints)", "Chapter 2"],
         ["Figure 4.1", "Decoupled 3-Tier Enterprise Architecture Diagram", "Chapter 4"],
-        ["Figure 4.2", "Comprehensive Use Case Diagram (Customer & Admin Workflows)", "Chapter 4"],
-        ["Figure 4.3", "UML Activity Diagram — Order Placement & Transaction Pipeline", "Chapter 4"],
+        ["Figure 4.2", "UML Use Case Diagram (Customer & Admin with <<include>>/<<extend>>)", "Chapter 4"],
+        ["Figure 4.3", "UML Class Diagram — Domain Entities, Attributes, Methods & Multiplicities", "Chapter 4"],
+        ["Figure 4.4", "UML Interaction (Sequence) Diagram — Checkout & Order Fulfillment", "Chapter 4"],
+        ["Figure 4.5", "UML Activity Diagram — End-to-End Order Placement & Transaction Pipeline", "Chapter 4"],
         ["Figure 5.1", "Storefront Landing Page & Hero Section (index.html)", "Chapter 5"],
         ["Figure 5.2", "Storefront Value Propositions & 'Shop By Gender' Section", "Chapter 5"],
         ["Figure 5.3", "Instant Live Search Modal Overlay with Trending Suggestions", "Chapter 5"],
@@ -400,20 +405,20 @@ def build_academic_documentation():
         "order lifecycle management including single-click order deletion."
     )
 
-    add_h2("1.1 Existing Systems & Operational Friction")
+    add_h2("1.1 Existing System")
     doc.add_paragraph("In conventional brick-and-mortar apparel retail and generic multi-vendor e-commerce marketplaces, fashion consumers encounter persistent operational friction:")
     add_bullet("1. Brick-and-Mortar Retail Bottlenecks:", "Shoppers must physically travel to shopping centers, search through crowded garment racks, endure fitting room queues, and experience frequent stock-outs where desired sizes or colorways are unavailable on the showroom floor.")
     add_bullet("2. Generic Marketplaces Overhead:", "Large commercial marketplaces intersperse apparel with electronics, home goods, and promotional advertisements. Heavy page bundles and third-party tracking scripts lead to sluggish mobile browsing speeds and confusing multi-level navigation.")
     add_bullet("3. Top-Only Navigation Fatigue:", "Most conventional platforms anchor cart, search, and navigation controls solely at the top of the viewport. When users scroll down long catalog grids, they are forced to repetitively scroll back to the page header to inspect their cart or alter search parameters.")
 
-    add_h2("1.2 Need for the New Curated Platform")
+    add_h2("1.2 Need for the New System")
     doc.add_paragraph("To overcome these inefficiencies, ELEVÉ was conceptualized around four foundational pillars:")
     add_bullet("24/7 Omnichannel Accessibility:", "Customers can browse, filter, customize, and order premium apparel anytime from smartphones, tablets, or desktop computers.")
     add_bullet("Strict Apparel Focus:", "By eliminating unrelated categories like shoes and accessories, ELEVÉ maintains 100% merchandising clarity centered strictly on stylish Men's, Women's, and Kids' garments.")
     add_bullet("Frictionless Shopping Ergonomics:", "Slide-out side drawers for Cart and Wishlist allow instantaneous quantity adjustments and bookmarking without leaving the browsing context.")
     add_bullet("Self-Sustaining Store Governance:", "A robust administrative control suite enables store operators to manage product listings, track fulfillment states, review customer revenue, and adjust store economics in real time.")
 
-    add_h2("1.3 Project Objectives")
+    add_h2("1.3 Objective of the New System")
     add_bullet("Objective 1 (Curated Visual Merchandising):", "Structure 29 authentic garments across Men's T-Shirts & Jeans, Women's T-Shirts & Jeans, and Kids' T-Shirts, Jeans & Co-Ord Sets.")
     add_bullet("Objective 2 (High-Performance Client Layer):", "Engineer debounced live search, multi-facet category filters, price range sliders, and size matrices executing client-side in under 150ms.")
     add_bullet("Objective 3 (Enterprise Security & Integrity):", "Implement PHP Data Objects (PDO) with parameterized prepared statements, preventing SQL injection vulnerabilities, and Bcrypt password hashing.")
@@ -426,7 +431,13 @@ def build_academic_documentation():
         "ELEVÉ addresses this problem by implementing a dedicated, ultra-responsive luxury fashion storefront backed by secure local database persistence."
     )
 
-    add_h2("1.5 Core Modules Breakdown")
+    add_h2("1.5 Scope of the Project & Core Components")
+    doc.add_paragraph(
+        "The scope of ELEVÉ encompasses the end-to-end design, engineering, and local deployment of a single-brand direct-to-consumer (D2C) "
+        "apparel commerce suite strictly curated across Men's, Women's, and Kids' clothing (29 verified items, zero footwear). "
+        "Multi-vendor marketplace onboarding and automated courier dispatch webhooks are outside the current Phase-1 boundary and scheduled for future enhancements. "
+        "Within this operational scope, the platform comprises the following eight core architectural components:"
+    )
     add_bullet("Header & Live Search Module:", "Includes brand logo, instant modal search overlay, dedicated [ADMIN] button, and [LOGIN / REGISTER] customer authentication control.")
     add_bullet("Curated Department Bar:", "Visual pill navigation with garment thumbnails providing one-click routing to Women, Men, and Kids departments.")
     add_bullet("Storefront Landing Page (index.html):", "Editorial hero section ('DEFINE YOUR ELEGANCE'), value proposition badges, and 'Shop By Gender' portal.")
@@ -439,25 +450,31 @@ def build_academic_documentation():
     add_h2("1.6 Project Profile")
     p_prof = [
         ["Project Title", "ELEVÉ — Luxury Apparel E-Commerce Platform"],
+        ["Group No. & Semester", "Group No. 10 — IMCA Sem 5 (MCA Integrated)"],
+        ["Team Members", "Mit Dodiya (E-10), Jaimisha Chunara (H-11), Harsh Agechaniya (E-02)"],
+        ["Internal Guide", "Dr. Anjum Y. Mansuri, Assistant Professor, LJICA, LJKU"],
         ["Application Architecture", "Decoupled 3-Tier Enterprise Web Application"],
         ["Frontend Technologies", "Semantic HTML5, CSS3 Custom Properties (Flexbox/Grid), Vanilla JavaScript (ES6+)"],
         ["Backend Technologies", "PHP 8.2+ PDO Driver (Parameterized Prepared Statements, Native Session Management)"],
         ["Database Engine", "MySQL 8.0 / MariaDB (InnoDB, utf8mb4_unicode_ci) deployed via XAMPP"],
         ["Web Server Environment", "Apache 2.4 HTTP Server (Local XAMPP Virtual Host)"],
-        ["Development Team", "3 MCA (Integrated) Students, LJICA, Lok Jagruti Kendra University"],
         ["Project Timeline", "March 2026 – August 2026 (16-Week Agile Delivery Lifecycle)"],
         ["Verified Apparel Catalog", "29 Authentic Items (11 Men, 10 Women, 8 Kids, 0 Footwear)"],
         ["Administrative Credentials", "admin@gmail.com / Password: 123 (Role: admin)"]
     ]
     build_table(["Technical Parameter", "Implementation Specification"], p_prof, col_widths=[2.2, 4.3])
 
-    add_h2("1.7 Assumptions & Constraints")
-    add_bullet("Assumptions:", "Clients access the platform via modern standards-compliant web browsers (Chrome, Edge, Firefox, Safari) with JavaScript enabled; local Apache and MySQL services are active via XAMPP.")
-    add_bullet("Constraints:", "Payment gateways are simulated for academic demonstration; production deployment requires commercial SSL/TLS certificates and registered payment gateway API keys.")
+    add_h2("1.7 Assumptions and Constraints")
+    add_bullet("Hosting & Browser Assumptions:", "The target server environment provides PHP 8.x with the pdo_mysql extension enabled on Apache/MySQL (ports 80/3306); clients access the platform via modern standards-compliant browsers (Chrome, Edge, Firefox, Safari) with JavaScript and LocalStorage enabled.")
+    add_bullet("Apparel Merchandising Boundary:", "Merchandise is strictly limited to clothing garments (T-Shirts, Jeans, and Kids' Co-Ord Sets across 29 items). Footwear has been deliberately excluded.")
+    add_bullet("Payment & Production Constraints:", "Product prices are quoted in Indian Rupees (INR, ₹), and payment gateways (UPI, Card, Net Banking, COD) simulate transaction capture for academic demonstration; live production deployment requires commercial SSL/TLS certificates and registered Razorpay/Stripe merchant API keys.")
 
-    add_h2("1.8 Advantages & Operational Scope")
-    add_bullet("Advantages:", "Near-instantaneous client-side page transitions without heavy SPA bundle downloads; complete immunity to SQL injection via PDO; automated database self-healing initialization; elegant luxury aesthetic.")
-    add_bullet("Scope Boundaries:", "Current implementation is structured for single-brand direct-to-consumer apparel sales; multi-vendor marketplace onboarding and automated courier dispatch webhooks are scheduled for future iterations.")
+    add_h2("1.8 Advantages and Limitations of the Proposed System")
+    add_bullet("Advantage 1 (Zero-Bloat Performance):", "Built natively with Vanilla ES6+ JavaScript and semantic HTML5/CSS3, achieving near-instantaneous client transitions and sub-150ms search without heavy SPA bundle overhead.")
+    add_bullet("Advantage 2 (Enterprise Security & Integrity):", "100% parameterized SQL queries via PHP PDO eliminate SQL injection risks, paired with Bcrypt password hashing and atomic InnoDB order transactions.")
+    add_bullet("Advantage 3 (Unified Store Governance & Self-Healing Setup):", "Provides real-time revenue KPIs, 7-day sales charts, inventory CRUD, single-click order lifecycle controls, and automated database provisioning via seed_db.php.")
+    add_bullet("Limitation 1 (Simulated Payment Processing):", "Checkout payment channels currently simulate gateway authorization; live online settlements require production merchant webhook integration (e.g., Razorpay/Stripe).")
+    add_bullet("Limitation 2 (Manual Courier Tracking & Single-Brand Scope):", "Order fulfillment updates use internal status codes rather than live third-party courier tracking APIs (Shiprocket/Delhivery), and the catalog is scoped to a single-brand store rather than multi-vendor onboarding.")
 
     doc.add_page_break()
 
@@ -471,9 +488,9 @@ def build_academic_documentation():
         "Each team member assumed leadership over distinct lifecycle deliverables while maintaining collaborative integration:"
     )
     team_mat = [
-        ["Harsh Agechaniya (Div-Roll: E-01)", "Documentation Lead & QA Analyst", "SRS authoring, UML modeling (Use Case, Activity, Architecture), formal test matrix execution, data dictionary specification, and academic reporting."],
         ["Mit Dodiya (Div-Roll: E-10)", "Backend Developer & Database Designer", "MySQL relational schema design, 3NF normalization, PHP PDO REST controllers, session state verification, transaction atomicity, and order processing APIs."],
-        ["Jaimisha Chunara (Div-Roll: H-11)", "Frontend Developer & UI/UX Designer", "Luxury fashion UI design system, responsive layouts, client state persistence (Cart, Wishlist), debounced live search, checkout flow, and admin dashboard styling."]
+        ["Jaimisha Chunara (Div-Roll: H-11)", "Frontend Developer & UI/UX Designer", "Luxury fashion UI design system, responsive layouts, client state persistence (Cart, Wishlist), debounced live search, checkout flow, and admin dashboard styling."],
+        ["Harsh Agechaniya (Div-Roll: E-02)", "Documentation Lead & QA Analyst", "SRS authoring, UML modeling (Use Case, Class, Interaction, Activity, Architecture), formal test matrix execution, data dictionary specification, and academic reporting."]
     ]
     build_table(["Student Name & Roll No.", "Project Role", "Key Technical Responsibilities"], team_mat, col_widths=[1.8, 1.8, 2.9])
 
@@ -485,7 +502,7 @@ def build_academic_documentation():
     )
     gantt_data = [
         ["Sprint 1 (Weeks 1-2)", "01-Mar to 14-Mar", "Inception & Feasibility: Problem definition, stakeholder interviews, literature review", "Harsh A."],
-        ["Sprint 2 (Weeks 3-4)", "15-Mar to 28-Mar", "System Modeling & UI Wireframes: UML design (Use Case, Class, Activity), color palettes", "Jaimisha C."],
+        ["Sprint 2 (Weeks 3-4)", "15-Mar to 28-Mar", "System Modeling & UI Wireframes: UML design (Use Case, Class, Interaction, Activity), color palettes", "Jaimisha C."],
         ["Sprint 3 (Weeks 5-6)", "29-Mar to 11-Apr", "Database Engineering: Relational 3NF normalization, database.sql schema, seed scripts", "Mit D."],
         ["Sprint 4 (Weeks 7-9)", "12-Apr to 02-May", "Frontend Development: HTML5 semantic views, CSS design tokens, responsive grid layouts", "Jaimisha C."],
         ["Sprint 5 (Weeks 10-12)", "03-May to 23-May", "Backend & API Integration: PHP PDO services, session handling, cart & orders API", "Mit D."],
@@ -505,13 +522,13 @@ def build_academic_documentation():
     # CHAPTER 3: REQUIREMENT DETERMINATION & ANALYSIS
     # =========================================================================
     add_h1("3. REQUIREMENT DETERMINATION & ANALYSIS")
-    add_h2("3.1 Requirement Determination Methodology")
-    doc.add_paragraph("Requirements were systematically elicited through stakeholder interviews, competitive retail benchmarking, and workflow modeling:")
+    add_h2("3.1 Requirement Determination")
+    doc.add_paragraph("Requirements were systematically elicited through stakeholder interviews under Dr. Anjum Y. Mansuri's guidance, competitive retail benchmarking, and workflow modeling:")
     add_bullet("User Questionnaires & Interviews:", "Conducted interviews with university students and online shoppers to identify pain points in apparel browsing, size selection, and cart abandonment.")
-    add_bullet("Competitive Benchmarking:", "Analyzed premier fashion platforms (Zara, ASOS, Max Fashion) to extract best practices in sticky category navigation, off-canvas drawers, and inline search.")
+    add_bullet("Competitive Benchmarking:", "Analyzed premier fashion platforms (Zara, SSENSE, Max Fashion) to extract best practices in sticky category navigation, off-canvas drawers, and inline search.")
     add_bullet("Workflow Modeling:", "Mapped traditional in-store apparel checkout procedures into an automated digital equivalent with dynamic coupon validation and real-time shipping threshold logic.")
 
-    add_h2("3.2 Targeted User Personas")
+    add_h2("3.2 Targeted Users")
     user_data = [
         ["Store Administrator", "System Admin", "Full governance privileges: audit gross revenue, monitor pending orders, update fulfillment statuses, perform single-click order deletions, and manage product inventory."],
         ["Registered Customer", "Primary End User", "Authenticated shopper: bookmark garments to wishlist, complete checkout, review past order histories, and update delivery profile information."],
@@ -541,7 +558,7 @@ def build_academic_documentation():
     # CHAPTER 4: SYSTEM DESIGN & ARCHITECTURE
     # =========================================================================
     add_h1("4. SYSTEM DESIGN & ARCHITECTURE")
-    add_h2("4.1 3-Tier Enterprise Architecture")
+    add_h2("4.1 System Architecture Diagram (3-Tier Enterprise Architecture)")
     doc.add_paragraph(
         "ELEVÉ is architected as a decoupled 3-tier enterprise web application: the Client Presentation Tier (HTML5/CSS3/JavaScript), "
         "the Application Business Logic Tier (Apache 2.4 & PHP 8.x PDO REST controllers), and the Relational Data Persistence Tier (MySQL 8.0 InnoDB). "
@@ -550,46 +567,73 @@ def build_academic_documentation():
     arch_path = r'D:\FINALUDPFOLDER\doc_assets\architecture_diagram.png'
     embed_diagram(arch_path, "4.1", "Decoupled 3-Tier Enterprise Architecture Diagram — ELEVÉ Platform", width_inches=6.2)
 
-    add_h2("4.2 Use Case Modeling & Actor Specifications")
+    add_h2("4.2 Use Case Diagram & Actor Specifications")
     doc.add_paragraph(
-        "Figure 4.2 illustrates the comprehensive use case diagram defining interactions between the system's two primary actors: "
-        "the Customer (Guest & Registered) and the Store Administrator."
+        "Figure 4.2 presents the standard UML Use Case Diagram defining interactions within the ELEVÉ Luxury Apparel E-Commerce System boundary "
+        "between the two primary actors — Customer (Guest / Registered) and Store Administrator — including <<include>> and <<extend>> relationships."
     )
     uc_path = r'D:\FINALUDPFOLDER\doc_assets\use_case_diagram.png'
-    embed_diagram(uc_path, "4.2", "Comprehensive Use Case Diagram — Customer & Administrator Interactions", width_inches=6.2)
+    embed_diagram(uc_path, "4.2", "UML Use Case Diagram — Customer & Administrator Interactions", width_inches=6.3)
 
     uc_data = [
-        ["UC-01", "Browse Department Catalogs", "Customer / Guest", "Navigate curated garments filtered strictly by Men, Women, or Kids departments."],
-        ["UC-02", "Instant Live Search", "Customer / Guest", "Type keywords into search bar to view immediate visual product suggestions and pricing."],
-        ["UC-03", "Customize & Select Garment", "Customer / Guest", "View product detail page, select garment size and color swatches, verify inventory availability."],
-        ["UC-04", "Manage Cart & Apply Coupon", "Customer / Guest", "Adjust item quantities in sliding drawer; validate promo codes (WELCOME10) for instant savings."],
-        ["UC-05", "Submit Order via Checkout", "Customer / Guest", "Fill recipient shipping details, select payment channel (COD, UPI, Card), submit order to database."],
-        ["UC-06", "Customer Authentication", "Registered Customer", "Authenticate credentials, access order history, manage personal delivery address."],
-        ["UC-07", "Admin Control & Dashboard", "Store Administrator", "Access admin console, audit revenue, update order statuses, delete test orders, manage products."]
+        ["UC-01", "Browse Apparel Catalog", "Customer / Guest", "Navigate curated garments filtered strictly by Men, Women, or Kids departments."],
+        ["UC-02", "Live Keyword Search", "Customer / Guest", "Type keywords into search bar (<<include>> Debounced Client Catalog Indexing) for instant results."],
+        ["UC-03", "Filter by Category, Size & Price", "Customer / Guest", "Combine category, size matrix, and price slider filters without full page reload."],
+        ["UC-04", "View Details & Swatches", "Customer / Guest", "Inspect multi-angle photography, fabric specs, size charts, and color swatches."],
+        ["UC-05", "Manage Cart & Wishlist", "Customer / Guest", "Adjust quantities in drawers; optionally <<extend>> with Apply Promo Coupon (WELCOME10)."],
+        ["UC-06", "Customer Login / Register", "Registered Customer", "Authenticate credentials (<<include>> Verify Session & Bcrypt Credentials) or register account."],
+        ["UC-07", "Checkout & Place Order", "Customer / Guest", "Submit order (<<include>> Validate Shipping & Payment; <<extend>> Guest Checkout Flow)."],
+        ["UC-13–17", "Admin Analytics, Orders & Catalog", "Store Administrator", "Authenticate admin session and manage KPIs, order status/deletion, 29 products, categories, and settings."]
     ]
-    build_table(["Use Case ID", "Use Case Name", "Primary Actor", "Description & Flow of Events"], uc_data, col_widths=[1.1, 1.8, 1.3, 2.3])
+    build_table(["Use Case ID", "Use Case Name", "Primary Actor", "Description & Flow of Events"], uc_data, col_widths=[1.0, 1.8, 1.3, 2.4])
 
-    add_h2("4.3 Domain Class Modeling & Entity Operations")
-    class_data = [
-        ["User", "id, name, email, password, phone, role, is_active", "login(), register(), updateProfile(), verifyPassword()"],
-        ["Category", "id, name, slug, gender, image_url, is_active, sort_order", "create(), update(), delete(), getProducts()"],
-        ["Product", "id, name, category, gender, price, stock_qty, rating", "save(), updateStock(), calculateDiscount(), delete()"],
-        ["Order", "id, order_number, user_id, status, payment_status, total", "create(), updateStatus(), delete(), calculateSubtotal()"],
-        ["OrderItem", "id, order_id, product_id, size, color, qty, price, total", "insert(), getLineTotal(), validateInventory()"],
-        ["Coupon", "id, code, type, value, min_order, is_active", "apply(), calculateSavings(), incrementUsage()"]
-    ]
-    build_table(["Domain Entity", "Core Attributes", "Business Logic Methods"], class_data, col_widths=[1.2, 2.6, 2.7])
-
-    add_h2("4.4 UML Activity Diagram & Order Placement Pipeline")
+    add_h2("4.3 Class Diagram & Domain Entities")
     doc.add_paragraph(
-        "Figure 4.3 illustrates the end-to-end UML activity diagram tracing the user's operational path from product discovery, "
-        "garment customization, sliding cart inspection, shipping address submission, and database transaction commit to order confirmation."
+        "Figure 4.3 illustrates the UML Class Diagram for the ELEVÉ domain model, depicting core entity classes, attribute data types, "
+        "visibility modifiers, business methods, composition (Order ◆— OrderItem), and relational multiplicities."
+    )
+    cls_path = r'D:\FINALUDPFOLDER\doc_assets\class_diagram.png'
+    embed_diagram(cls_path, "4.3", "UML Class Diagram — Domain Entities, Attributes, Methods & Multiplicities", width_inches=6.3)
+
+    class_data = [
+        ["User", "id, name, email, password, phone, role, is_active", "register(), login(), updateProfile(), verifyPassword()"],
+        ["Category", "id, name, slug, gender, image_url, sort_order, is_active", "createCategory(), updateCategory(), getProducts()"],
+        ["Product", "id, name, category, gender, price, old_price, stock_qty, rating", "getDetails(), updateStock(), calculateDiscount(), filterCatalog()"],
+        ["Order", "id, order_number, user_id, status, payment_status, total, shipping_name", "placeOrder(), updateStatus(), deleteOrder(), calculateTotal()"],
+        ["OrderItem", "id, order_id, product_id, product_name, size, color, qty, total", "insertLineItem(), calculateLineTotal()"],
+        ["CartItem / WishlistItem", "id, session_id, user_id, product_id, size, color, qty", "addItem(), updateQty(), syncSession(), toggleWishlist()"],
+        ["Review / Coupon", "id, product_id, rating, comment | code, type, value, min_order", "submitReview(), approveReview(), validateCode(), applyDiscount()"]
+    ]
+    build_table(["Domain Class", "Core Attributes", "Business Logic Methods"], class_data, col_widths=[1.4, 2.5, 2.6])
+
+    add_h2("4.4 Interaction / Sequence Diagram")
+    doc.add_paragraph(
+        "Figure 4.4 presents the UML Interaction (Sequence) Diagram modeling chronological message passing across the Customer, "
+        "Storefront & Checkout UI (app.js / checkout.html), Order API Controller (php/orders.php), MySQL Database (eleve_ecommerce), "
+        "and Admin Control Suite (admin/orders.php)."
+    )
+    seq_path = r'D:\FINALUDPFOLDER\doc_assets\interaction_diagram.png'
+    embed_diagram(seq_path, "4.4", "UML Interaction (Sequence) Diagram — Checkout & Order Fulfillment", width_inches=6.3)
+
+    seq_steps = [
+        ["Messages 1–2", "Cart Serialization", "Customer selects garment size/color and clicks Add to Cart; app.js updates LocalStorage and opens the Cart drawer."],
+        ["Messages 3–4", "Checkout Validation", "Customer enters shipping address and payment method on checkout.html; client validation verifies fields and computes coupon savings."],
+        ["Messages 5–9", "Atomic Order Commit", "checkout.html POSTs JSON payload to php/orders.php, which opens $pdo->beginTransaction(), inserts orders & order_items, decrements stock_qty, and calls $pdo->commit()."],
+        ["Messages 10–11", "Receipt & Reset", "php/orders.php returns HTTP 200 JSON with ELV-2026-XXXX serial; UI renders confirmation modal and clears LocalStorage cart."],
+        ["Messages 12–14", "Admin Fulfillment", "Store Admin inspects the order in admin/orders.php and transitions fulfillment state (Confirmed -> Shipped -> Delivered), refreshing KPIs."]
+    ]
+    build_table(["Sequence Step", "Interaction Phase", "Chronological Message Flow"], seq_steps, col_widths=[1.1, 1.5, 3.9])
+
+    add_h2("4.5 Activity Diagram & Order Placement Pipeline")
+    doc.add_paragraph(
+        "Figure 4.5 illustrates the end-to-end UML Activity Diagram partitioned into three swimlanes (Customer Browser Client, "
+        "PHP 8.x PDO Backend API, and MySQL DB & Store Admin), showing decision branching for shipping validation and parallel completion."
     )
     act_path = r'D:\FINALUDPFOLDER\doc_assets\activity_diagram.png'
-    embed_diagram(act_path, "4.3", "UML Activity Diagram — End-to-End Order Placement & Transaction Flow", width_inches=6.0)
+    embed_diagram(act_path, "4.5", "UML Activity Diagram — End-to-End Order Placement & Transaction Flow", width_inches=6.2)
 
-    add_h2("4.5 Comprehensive Data Dictionary (14 Relational Tables)")
-    doc.add_paragraph("The relational schema comprises 14 normalized tables in 3NF, enforcing referential integrity with foreign key constraints:")
+    add_h2("4.6 Comprehensive Data Dictionary (15 Relational Tables)")
+    doc.add_paragraph("The relational schema (eleve_ecommerce in database.sql) comprises 15 normalized tables in 3NF, enforcing referential integrity with InnoDB foreign key constraints:")
 
     # Table: users
     doc.add_paragraph("Table 1: users (Customer & Administrator Accounts)", style='Normal').runs[0].font.bold = True
@@ -678,18 +722,19 @@ def build_academic_documentation():
     ]
     build_table(["Column Name", "Data Type", "Constraints", "Description", "Example Value"], oi_dict, col_widths=[1.1, 1.2, 1.1, 2.0, 1.1])
 
-    # Summary of Tables 6 to 14
-    doc.add_paragraph("Tables 6 to 14: Ancillary Relational Schemas", style='Normal').runs[0].font.bold = True
+    # Summary of Tables 6 to 15
+    doc.add_paragraph("Tables 6 to 15: Ancillary Relational Schemas", style='Normal').runs[0].font.bold = True
     anc_dict = [
-        ["Table 6: product_images", "id, product_id (FK), image_url, is_primary, sort_order", "Supports multi-photo high-definition product galleries."],
-        ["Table 7: product_sizes", "id, product_id (FK), size (XS-XXL), stock_qty", "Manages discrete inventory levels per garment size."],
-        ["Table 8: product_colors", "id, product_id (FK), color_name, color_hex", "Stores visual hex color swatches for product detail selection."],
+        ["Table 6: product_images", "id, product_id (FK), url, sort_order", "Supports multi-photo high-definition product galleries."],
+        ["Table 7: product_sizes", "id, product_id (FK), size (XS-XXL / 26-38 / 3-12Y)", "Manages available size variants per garment."],
+        ["Table 8: product_colors", "id, product_id (FK), name, hex", "Stores visual hex color swatches for product detail selection."],
         ["Table 9: coupons", "id, code, type (percent/fixed), value, min_order, is_active", "Powers promo discount validation (WELCOME10, FLAT200, SAVE15)."],
-        ["Table 10: wishlist", "id, user_id (FK), product_id (FK), created_at", "Maintains customer bookmarked favorites with persistent sync."],
-        ["Table 11: cart_items", "id, user_id, session_id, product_id (FK), size, qty", "Persists server-side shopping cart across user browsing sessions."],
-        ["Table 12: reviews", "id, product_id (FK), user_id (FK), rating, comment, is_approved", "Stores customer reviews, ratings, and moderation flags."],
+        ["Table 10: wishlist_items", "id, session_id, user_id, product_id (FK), created_at", "Maintains customer bookmarked favorites with persistent sync."],
+        ["Table 11: cart_items", "id, session_id, user_id, product_id (FK), size, color, qty", "Persists server-side shopping cart across user browsing sessions."],
+        ["Table 12: reviews", "id, product_id (FK), user_id (FK), rating, comment, is_approved", "Stores customer reviews, ratings (1–5), and moderation flags."],
         ["Table 13: settings", "id, setting_key, setting_value, updated_at", "Stores global platform economics (free shipping threshold, tax rate)."],
-        ["Table 14: newsletter", "id, email, is_subscribed, created_at", "Captures marketing newsletter subscriber leads."]
+        ["Table 14: newsletter_subscribers", "id, email, is_active, subscribed_at", "Captures marketing newsletter subscriber leads."],
+        ["Table 15: contact_messages", "id, name, email, subject, message, status, created_at", "Stores customer support inquiries submitted via contact.html."]
     ]
     build_table(["Table Name", "Key Column Definitions", "Functional Role in System Architecture"], anc_dict, col_widths=[1.8, 2.3, 2.4])
 
@@ -1112,7 +1157,7 @@ def build_academic_documentation():
     deploy_steps = [
         ["Step 1", "Environment Setup", "Download and launch XAMPP Control Panel; start Apache and MySQL services."],
         ["Step 2", "Project Placement", "Place project directory at D:\\FINALUDPFOLDER or copy into C:\\xampp\\htdocs\\FINALUDPFOLDER."],
-        ["Step 3", "Database Initialization", "Access phpMyAdmin or run http://localhost/FINALUDPFOLDER/seed_db.php to auto-create and seed all 14 tables and 29 products."],
+        ["Step 3", "Database Initialization", "Access phpMyAdmin or run http://localhost/FINALUDPFOLDER/seed_db.php to auto-create and seed all 15 tables and 29 products."],
         ["Step 4", "Storefront Access", "Open http://localhost/FINALUDPFOLDER/index.html to explore the live customer storefront."],
         ["Step 5", "Admin Access", "Navigate to http://localhost/FINALUDPFOLDER/admin/login.php and sign in with admin@gmail.com / 123."]
     ]
@@ -1121,7 +1166,7 @@ def build_academic_documentation():
     add_h2("7.2 Database Self-Healing Migration (seed_db.php)")
     doc.add_paragraph(
         "To guarantee zero manual setup overhead for evaluators and faculty, ELEVÉ includes an autonomous self-healing database "
-        "migration script (seed_db.php). When executed, it verifies the existence of eleve_db, provisions all 14 relational tables "
+        "migration script (seed_db.php). When executed, it verifies the existence of eleve_ecommerce, provisions all 15 relational tables "
         "with proper foreign keys, populates the verified 29 apparel products with accurate pricing and image paths, creates the "
         "administrator credentials, and injects realistic demonstration orders."
     )
@@ -1135,39 +1180,80 @@ def build_academic_documentation():
     doc.add_page_break()
 
     # =========================================================================
-    # CHAPTER 8: CONCLUSION & FUTURE ENHANCEMENTS
+    # CHAPTER 8: PROPOSED ENHANCEMENTS
     # =========================================================================
-    add_h1("8. CONCLUSION & FUTURE ENHANCEMENTS")
-    add_h2("8.1 Key Project Milestones Achieved")
+    add_h1("8. PROPOSED ENHANCEMENTS")
     doc.add_paragraph(
-        "The ELEVÉ clothing store e-commerce application successfully demonstrates the end-to-end design, implementation, and deployment "
-        "of a full-stack luxury apparel shopping platform. Over the 16-week Agile lifecycle, our team achieved the following core milestones:"
-    )
-    add_bullet("Curated Merchandising Mastery:", "Created an exclusive catalog of 29 real apparel items spanning Men, Women, and Kids wear, completely purging footwear.")
-    add_bullet("Full-Stack Architectural Rigor:", "Engineered lightweight, responsive client interfaces integrated with secure PHP 8.x PDO controllers and a 14-table MySQL database.")
-    add_bullet("Comprehensive Store Administration:", "Built an administrative dashboard with real-time KPI metrics, revenue charts, product CRUD, and order lifecycle management.")
-    add_bullet("Academic Standards Compliance:", "Fulfilled all curriculum benchmarks for the Master of Computer Applications (Integrated) degree at Lok Jagruti Kendra University.")
-
-    add_h2("8.2 Academic Learning Outcomes")
-    doc.add_paragraph(
-        "Through this User Driven Project (UDP), our team gained deep practical experience in relational database normalization (3NF), "
-        "parameterized query security, stateful off-canvas UI components, asynchronous REST API communication, and collaborative Git workflows."
+        "While the current ELEVÉ release delivers a complete, production-structured luxury apparel storefront and administrative "
+        "control suite, the following architectural enhancements are planned for future iterations to scale commercial operations:"
     )
 
-    add_h2("8.3 Future Product Roadmap")
-    add_bullet("Production Payment Gateways:", "Integrate live merchant webhooks via Razorpay and Stripe for automated UPI QR code and NetBanking callbacks.")
-    add_bullet("AI-Powered Fashion Advisor:", "Implement client-side machine learning algorithms to suggest coordinated apparel sets based on browsing history.")
-    add_bullet("Automated Courier Logistics API:", "Connect order dispatches directly to Shiprocket or Delhivery APIs for automated Airway Bill (AWB) generation and live tracking.")
-    add_bullet("Progressive Web App (PWA):", "Add service workers and offline web app manifests allowing mobile users to install ELEVÉ directly to their home screens.")
+    add_h2("8.1 Architectural Enhancement Roadmap")
+    enh_data = [
+        ["ENH-01", "Live Payment Gateway Webhooks", "Integrate Razorpay and Stripe SDKs with cryptographic webhook verification for live UPI QR, Card, and NetBanking settlement."],
+        ["ENH-02", "AI-Powered Virtual Style Advisor", "Deploy a smart sizing and outfit recommendation engine suggesting coordinated Men's, Women's, and Kids' garments based on user measurements and browsing behavior."],
+        ["ENH-03", "Automated Courier & AWB Tracking", "Connect backend dispatches in php/orders.php to Shiprocket / Delhivery APIs for automated Airway Bill (AWB) generation and real-time shipment tracking."],
+        ["ENH-04", "Progressive Web App (PWA)", "Register Service Workers and offline caching manifests allowing mobile shoppers to install ELEVÉ on Android/iOS home screens with push notifications."],
+        ["ENH-05", "Multi-Currency & Localization", "Support real-time currency conversion (INR, USD, EUR, GBP, AED) and multi-language storefront localization for international fashion distribution."],
+        ["ENH-06", "Role-Based Staff Accounts & Low-Stock Alerts", "Add granular staff permissions (Inventory Manager vs. Order Dispatcher) and automated email/dashboard alerts when garment stock_qty drops below threshold."]
+    ]
+    build_table(["ID", "Proposed Enhancement", "Technical Scope & Business Value"], enh_data, col_widths=[0.9, 2.1, 3.5])
 
-    add_h2("8.4 References & Academic Bibliography")
+    add_h2("8.2 Detailed Feature Enhancements")
+    add_bullet("1. Live Payment Gateway Integration:", "Replace simulated checkout capture with live Razorpay/Stripe merchant APIs, server-side signature verification, and automated refund webhooks.")
+    add_bullet("2. AI-Powered Virtual Style Advisor:", "Introduce an interactive fit assistant that recommends exact apparel sizes (XS–XXL or waist sizes) and pairs complementary T-Shirts and Jeans.")
+    add_bullet("3. Automated Logistics Tracking:", "Integrate real-time courier webhooks so status transitions in admin/orders.php automatically trigger SMS/email tracking updates to customers.")
+    add_bullet("4. Progressive Web App (PWA) & Caching:", "Leverage manifest.json and Service Workers for near-instant repeat visits, background cart synchronization, and native mobile installability.")
+
+    doc.add_page_break()
+
+    # =========================================================================
+    # CHAPTER 9: CONCLUSION
+    # =========================================================================
+    add_h1("9. CONCLUSION")
+    add_h2("9.1 Key Project Milestones Achieved")
+    doc.add_paragraph(
+        "The ELEVÉ Clothing Store e-commerce web application successfully demonstrates the end-to-end engineering, database design, "
+        "implementation, and verification of a full-stack luxury apparel platform. Over the 16-week Agile lifecycle, Group No. 10 achieved "
+        "all planned milestones:"
+    )
+    add_bullet("Curated Merchandising Mastery:", "Created an exclusive catalog of 29 verified apparel items spanning Men (11), Women (10), and Kids (8), completely purging footwear across UI, taxonomy, and database.")
+    add_bullet("Full-Stack Architectural Rigor:", "Engineered lightweight, responsive client interfaces integrated with secure PHP 8.x PDO controllers and a normalized 15-table MySQL database.")
+    add_bullet("Comprehensive Store Administration:", "Built an administrative control suite with real-time KPI metrics, 7-day revenue charts, product/category CRUD, and order lifecycle management.")
+    add_bullet("Academic Standards Compliance:", "Fulfilled all curriculum benchmarks for IMCA Sem 5 (Master of Computer Applications — Integrated) at Lok Jagruti Kendra University.")
+
+    add_h2("9.2 Academic Learning Outcomes")
+    doc.add_paragraph(
+        "Through this User Driven Project (UDP), our team gained practical proficiency in relational database normalization (3NF), "
+        "parameterized PDO query security against SQL injection, stateful off-canvas UI engineering, asynchronous REST API communication, "
+        "UML system modeling, and collaborative Git workflows."
+    )
+
+    add_h2("9.3 Final System Summary")
+    doc.add_paragraph(
+        "By combining haute-couture visual design with clean, dependency-free frontend execution and ACID-compliant server transactions, "
+        "ELEVÉ resolves the clutter and performance bottlenecks of conventional multi-vendor marketplaces while providing a scalable "
+        "foundation for future commercial enhancements."
+    )
+
+    doc.add_page_break()
+
+    # =========================================================================
+    # CHAPTER 10: BIBLIOGRAPHY & REFERENCES
+    # =========================================================================
+    add_h1("10. BIBLIOGRAPHY & REFERENCES")
+    doc.add_paragraph(
+        "The following official technical specifications, developer manuals, software engineering textbooks, and academic mentorship "
+        "resources guided the design, implementation, and documentation of the ELEVÉ Clothing Store platform:"
+    )
     refs = [
         ["[1]", "World Wide Web Consortium (W3C)", "HTML5 & CSS3 Specification Standards", "https://www.w3.org/TR/html52/"],
         ["[2]", "Mozilla Developer Network (MDN)", "JavaScript ES6+ Language Specification & DOM API Documentation", "https://developer.mozilla.org/"],
         ["[3]", "The PHP Group", "PHP 8.x PDO Manual & Prepared Statement Security Guidelines", "https://www.php.net/manual/en/book.pdo.php"],
         ["[4]", "Oracle Corporation", "MySQL 8.0 Reference Manual: InnoDB Foreign Key Optimization", "https://dev.mysql.com/doc/"],
         ["[5]", "Martin, Robert C.", "Clean Code: A Handbook of Agile Software Craftsmanship", "Prentice Hall, 2008"],
-        ["[6]", "Dr. Anjum Y. Mansuri", "Academic Project Guidance, Assistant Professor, LJICA, LJKU", "GitHub: @anjum-mansuri"]
+        ["[6]", "Object Management Group (OMG)", "Unified Modeling Language (UML) 2.5.1 Specification", "https://www.omg.org/spec/UML/"],
+        ["[7]", "Dr. Anjum Y. Mansuri", "Academic Project Guidance, Assistant Professor, LJICA, LJKU", "GitHub: @anjum-mansuri"]
     ]
     build_table(["No.", "Author / Organization", "Publication Title / Academic Reference", "Resource URL / Location"], refs, col_widths=[0.6, 2.0, 2.2, 1.7])
 
