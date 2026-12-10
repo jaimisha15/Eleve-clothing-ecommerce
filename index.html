@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ELEVÉ &mdash; Premium luxury streetwear brand. Explore our curated collections of modern essentials designed for the bold and refined.">
-  <meta name="keywords" content="luxury streetwear, fashion, clothing, premium apparel, designer wear">
+  <meta name="description" content="ELEVÉ — Luxury contemporary apparel for Men, Women, and Kids. Shop curated heavyweight tees, artisanal denim, and modern co-ord essentials.">
+  <meta name="keywords" content="ELEVÉ, luxury streetwear, fashion, men apparel, women clothing, kids wear, designer denim">
   <meta name="author" content="ELEVÉ">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>É</text></svg>">
-  <title>ELEVÉ &mdash; Luxury wear</title>
+  <title>ELEVÉ &mdash; Modern Luxury Apparel</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,43 +19,68 @@
     <div class="loader-bar"></div>
   </div>
 
-  <!-- Header  -->
+  <!-- Top Editorial Announcement Ribbon -->
+  <div class="top-announcement" role="region" aria-label="Store privileges">
+    <div class="container top-announcement-inner">
+      <span>Complimentary Express Shipping Over <strong>₹999</strong></span>
+      <span class="top-announcement-dot">&bull;</span>
+      <span>Use Code <strong>WELCOME10</strong> for 10% Off First Order</span>
+      <span class="top-announcement-dot">&bull;</span>
+      <span>Curated Men, Women &amp; Kids Apparel</span>
+    </div>
+  </div>
+
+  <!-- Header -->
   <header class="header" id="header" role="banner">
     <div class="container header-main">
       <div class="header-left">
         <a href="index.html" class="nav-logo" aria-label="ELEVÉ Home">ELEVÉ</a>
       </div>
 
-      <!-- Inline Search -->
+      <!-- Inline Live Search -->
       <div class="header-search-box">
-        <span class="header-search-icon">🔍</span>
-        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?">
+        <span class="header-search-icon" aria-hidden="true">
+          <svg class="header-svg-icon" viewBox="0 0 24 24" style="width:16px;height:16px">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+        </span>
+        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="Search shirts, denim, kids wear..." autocomplete="off" aria-label="Search apparel catalog">
       </div>
 
       <!-- Header Utilities -->
       <div class="header-actions">
-        <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" class="btn-admin-pill" style="padding:0.42rem 0.85rem;background:linear-gradient(135deg,#c9a96e,#b89355);color:#0a0a0a;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;text-transform:uppercase;box-shadow:0 2px 8px rgba(201,169,110,0.3);white-space:nowrap;transition:opacity 0.2s;" title="Admin Dashboard">👑 Admin</a>
+        <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" class="btn-admin-pill" style="padding:0.42rem 0.85rem;background:linear-gradient(135deg,#c9a96e,#b89355);color:#0a0a0a;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;text-transform:uppercase;box-shadow:0 2px 8px rgba(201,169,110,0.3);white-space:nowrap;transition:opacity 0.2s;" title="Admin Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-4.5 4L12 5l-2.5 7L5 8l-2 10z"/></svg>
+          Admin
+        </a>
         <button class="btn-auth-pill" id="authBtn">LOGIN / REGISTER</button>
 
         <button class="header-action-item" id="wishlistNavBtn" aria-label="Favourites">
-          <span class="action-icon">♡</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg class="header-svg-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
           <span class="action-label">Favourites</span>
           <span class="wishlist-count" aria-live="polite">0</span>
         </button>
 
         <button class="header-action-item" id="cartBtn" aria-label="Basket">
-          <span class="action-icon">🛍️</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg class="header-svg-icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </span>
           <span class="action-label">Basket</span>
           <span class="cart-count" id="cartCount" aria-live="polite">0</span>
         </button>
 
         <div class="header-more-dropdown">
           <button class="header-action-item" id="moreNavBtn" aria-label="More options">
-            <span class="action-icon">⋮</span>
+            <span class="action-icon" aria-hidden="true">
+              <svg class="header-svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="19" r="1.4" fill="currentColor"></circle></svg>
+            </span>
             <span class="action-label">More</span>
           </button>
           <div class="more-menu" id="moreMenu">
-            <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" style="color:#c9a96e;font-weight:700;">👑 Admin Panel</a>
+            <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" style="color:#c9a96e;font-weight:700;">Admin Panel</a>
             <a href="products.html">All Products</a>
             <a href="about.html">About Brand</a>
             <a href="contact.html">Customer Care</a>
@@ -71,26 +96,33 @@
     <!-- Category Thumbnail Strip (Women, Men, Kids) -->
     <div class="category-strip-wrapper">
       <div class="container">
-        <div class="category-strip" role="navigation" aria-label="Categories">
+        <div class="category-strip" role="navigation" aria-label="Departments">
           <a href="women.html" class="category-card-pill">
             <div class="category-img-circle">
-              <img src="images/women/tshirt-1.jpg" alt="Women" loading="lazy">
+              <img src="images/women/tshirt-1.jpg" alt="Women Apparel" loading="lazy">
             </div>
             <span class="category-card-name">Women</span>
           </a>
 
           <a href="men.html" class="category-card-pill">
             <div class="category-img-circle">
-              <img src="images/men/tshirt-1.jpg" alt="Men" loading="lazy">
+              <img src="images/men/tshirt-1.jpg" alt="Men Apparel" loading="lazy">
             </div>
             <span class="category-card-name">Men</span>
           </a>
 
           <a href="kids.html" class="category-card-pill">
             <div class="category-img-circle">
-              <img src="images/kids/kids-1.jpg" alt="Kids" loading="lazy">
+              <img src="images/kids/kids-1.jpg" alt="Kids Apparel" loading="lazy">
             </div>
             <span class="category-card-name">Kids</span>
+          </a>
+
+          <a href="products.html" class="category-card-pill">
+            <div class="category-img-circle">
+              <img src="images/women/jeans-flare.webp" alt="Shop All Apparel" loading="lazy">
+            </div>
+            <span class="category-card-name">Shop All</span>
           </a>
         </div>
       </div>
@@ -99,8 +131,8 @@
 
   <!-- Mobile Nav -->
   <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
-    <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" style="color:#c9a96e;font-weight:700;">👑 Admin Panel</a>
-    <a href="index.html">Home</a>
+    <a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}" style="color:#c9a96e;font-weight:700;">Admin Panel</a>
+    <a href="index.html" class="active">Home</a>
     <a href="men.html">Men</a>
     <a href="women.html">Women</a>
     <a href="kids.html">Kids</a>
@@ -109,87 +141,111 @@
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80')"></div>
-    <div class="hero-content">
-      <p class="hero-overline">New Collection 2026</p>
-      <h1 class="hero-title">Define Your <span>Elegance</span></h1>
-      <p class="hero-desc">Every thread tells a story of precision, passion, and modern sophistication.</p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-primary">Shop Collection</a>
-        <a href="about.html" class="btn btn-outline">Our Story</a>
+  <!-- Editorial Flagship Hero Section -->
+  <section class="hero-editorial" id="hero" aria-label="Featured Campaign">
+    <img src="images/editorial/hero-campaign.jpg" alt="ELEVÉ Atelier Collection 2026" class="hero-editorial-img">
+    <div class="hero-editorial-scrim" aria-hidden="true"></div>
+    <div class="container hero-editorial-grid">
+      <div class="hero-editorial-copy">
+        <div class="hero-eyebrow">Atelier Collection &bull; 2026</div>
+        <h1 class="hero-headline">
+          Tailored for<br>
+          Modern <em>Elegance</em>
+        </h1>
+        <p class="hero-lead">
+          Precision-cut 220 GSM combed cotton tees, sculpted stretch denim, and effortless everyday silhouettes crafted across Men, Women, and Kids.
+        </p>
+        <div class="hero-cta-row">
+          <a href="products.html" class="btn btn-primary">Explore Collection &rarr;</a>
+          <a href="women.html" class="btn btn-outline">Shop Women</a>
+          <a href="men.html" class="btn btn-outline">Shop Men</a>
+        </div>
+
+        <div class="hero-meta-bar">
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">29 Styles</span>
+            <span class="hero-meta-lbl">Curated Apparel Only</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">220 GSM</span>
+            <span class="hero-meta-lbl">Supima &amp; Combed Cotton</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">Free Over ₹999</span>
+            <span class="hero-meta-lbl">Express Pan-India Dispatch</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Bar -->
-  <section class="section" aria-label="Brand features">
-    <div class="container">
-      <div class="features-bar reveal">
-        <div class="feature-item">
-          <div class="feature-icon">&#128666;</div>
-          <div class="feature-title">Free Shipping</div>
-          <div class="feature-desc">On orders over $150</div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">&#10024;</div>
-          <div class="feature-title">Premium Quality</div>
-          <div class="feature-desc">Handcrafted materials</div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">&#128260;</div>
-          <div class="feature-title">Easy Returns</div>
-          <div class="feature-desc">30-day return policy</div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">&#128274;</div>
-          <div class="feature-title">Secure Payment</div>
-          <div class="feature-desc">100% encrypted checkout</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Promo Banner -->
-  <div class="promo-banner reveal">
-    <div class="container">
-      <p class="promo-text">🚚 Free Shipping on all orders over <strong>₹999</strong> &nbsp;|&nbsp; Premium Quality Assured</p>
-    </div>
-  </div>
-
-  <!-- Shop by Gender -->
+  <!-- Curated Departments (Editorial Portraits) -->
   <section class="section" id="categories" aria-labelledby="catTitle">
     <div class="container">
-      <div class="section-header reveal">
-        <h2 class="section-title" id="catTitle">Shop by <span class="text-accent">Gender</span></h2>
-        <p class="section-subtitle">Explore our curated collections for everyone</p>
+      <div class="showcase-header-row reveal">
+        <div class="section-header">
+          <h2 class="section-title" id="catTitle">Shop by <span class="text-accent">Department</span></h2>
+          <p class="section-subtitle">Three dedicated wardrobes tailored with modern proportion and rich texture</p>
+        </div>
+        <a href="products.html" class="btn btn-outline btn-sm">Browse All 29 Pieces &rarr;</a>
       </div>
-      <div class="gender-nav reveal">
-        <a href="men.html" class="gender-card">
-          <img src="images/men/tshirt-1.jpg" alt="Men's Collection" loading="lazy">
-          <div class="gender-card-label">Men<span>Shop Now</span></div>
+
+      <div class="dept-editorial-grid reveal">
+        <a href="men.html" class="dept-editorial-card">
+          <span class="dept-card-badge">11 Styles</span>
+          <img src="images/editorial/dept-men.jpg" alt="Menswear Editorial Collection" loading="lazy">
+          <div class="dept-card-overlay">
+            <span class="dept-card-kicker">01 &bull; Menswear</span>
+            <h3 class="dept-card-title">Men's Edit</h3>
+            <p class="dept-card-sub">Heavyweight graphic tees, minimalist crews &amp; slim-fit washed denim.</p>
+            <span class="dept-card-link">Explore Men &rarr;</span>
+          </div>
         </a>
-        <a href="women.html" class="gender-card">
-          <img src="images/women/tshirt-1.jpg" alt="Women's Collection" loading="lazy">
-          <div class="gender-card-label">Women<span>Shop Now</span></div>
+
+        <a href="women.html" class="dept-editorial-card">
+          <span class="dept-card-badge">10 Styles</span>
+          <img src="images/editorial/dept-women.jpg" alt="Womenswear Editorial Collection" loading="lazy">
+          <div class="dept-card-overlay">
+            <span class="dept-card-kicker">02 &bull; Womenswear</span>
+            <h3 class="dept-card-title">Women's Edit</h3>
+            <p class="dept-card-sub">Refined cropped silhouettes, relaxed ribbed knits &amp; high-rise flare jeans.</p>
+            <span class="dept-card-link">Explore Women &rarr;</span>
+          </div>
         </a>
-        <a href="kids.html" class="gender-card">
-          <img src="images/kids/kids-1.jpg" alt="Kids' Collection" loading="lazy">
-          <div class="gender-card-label">Kids<span>Shop Now</span></div>
+
+        <a href="kids.html" class="dept-editorial-card">
+          <span class="dept-card-badge">8 Styles</span>
+          <img src="images/editorial/dept-kids.jpg" alt="Kidswear Editorial Collection" loading="lazy">
+          <div class="dept-card-overlay">
+            <span class="dept-card-kicker">03 &bull; Kidswear</span>
+            <h3 class="dept-card-title">Kids' Edit</h3>
+            <p class="dept-card-sub">Play-ready coordinated sets, breathable organic cotton tees &amp; soft denim.</p>
+            <span class="dept-card-link">Explore Kids &rarr;</span>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Featured Products -->
-  <section class="section" id="featured" aria-labelledby="featTitle">
+  <!-- Interactive Curated Product Showcase -->
+  <section class="section" id="featured" aria-labelledby="featTitle" style="background:var(--clr-surface)">
     <div class="container">
-      <div class="section-header reveal">
-        <h2 class="section-title" id="featTitle">Featured <span class="text-accent">Products</span></h2>
-        <p class="section-subtitle">Our most sought-after pieces this season</p>
+      <div class="showcase-header-row reveal">
+        <div class="section-header">
+          <h2 class="section-title" id="featTitle">The Seasonal <span class="text-accent">Archive</span></h2>
+          <p class="section-subtitle">Switch categories below to preview our latest drops in real time</p>
+        </div>
+
+        <div class="showcase-tabs" id="showcaseTabs" role="tablist" aria-label="Filter showcase products">
+          <button type="button" class="showcase-tab active" data-tab="featured" role="tab" aria-selected="true">Featured</button>
+          <button type="button" class="showcase-tab" data-tab="new" role="tab" aria-selected="false">New Arrivals</button>
+          <button type="button" class="showcase-tab" data-tab="bestseller" role="tab" aria-selected="false">Best Sellers</button>
+          <button type="button" class="showcase-tab" data-tab="men" role="tab" aria-selected="false">Men</button>
+          <button type="button" class="showcase-tab" data-tab="women" role="tab" aria-selected="false">Women</button>
+          <button type="button" class="showcase-tab" data-tab="kids" role="tab" aria-selected="false">Kids</button>
+        </div>
       </div>
-      
+
       <!-- Skeleton Loaders (hidden once products render) -->
       <div class="grid grid-4" id="skeletonGrid" aria-hidden="true" style="display:none">
         <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div><div class="skeleton-text short"></div><div class="skeleton-text price"></div></div>
@@ -201,8 +257,151 @@
       <div class="grid grid-4 stagger-children" id="featuredGrid">
         <!-- Products populated dynamically by app.js -->
       </div>
+
       <div style="text-align:center;margin-top:var(--sp-xl)">
-        <a href="products.html" class="btn btn-outline reveal">View All Products &rarr;</a>
+        <a href="products.html" class="btn btn-primary reveal">View Full Catalog (29 Products) &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Capsule Lookbook -->
+  <section class="section" aria-label="Signature Capsules">
+    <div class="container">
+      <div class="lookbook-split reveal">
+        <article class="lookbook-feature-card">
+          <div class="lookbook-feature-img">
+            <img src="images/men/tshirt-2.jpg" alt="Minimalist Heavyweight Crew Neck Tees" loading="lazy">
+          </div>
+          <div class="lookbook-feature-body">
+            <span class="lookbook-tag">Capsule 01 &bull; Knitwear</span>
+            <h3 class="lookbook-title">Architectural Heavyweight Tees</h3>
+            <p class="lookbook-text">Milled from 220 GSM long-staple cotton with reinforced rib collars and clean boxy drape.</p>
+            <div class="lookbook-specs">
+              <span>Pre-shrunk fade-resistant dye</span>
+              <span>Available across Men, Women &amp; Kids</span>
+              <span>Starting from ₹449</span>
+            </div>
+            <div>
+              <a href="products.html?category=t-shirts" class="btn btn-outline btn-sm">Shop T-Shirts &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="lookbook-feature-card">
+          <div class="lookbook-feature-img">
+            <img src="images/women/jeans-wide-leg.avif" alt="Artisanal Tailored Denim Jeans" loading="lazy">
+          </div>
+          <div class="lookbook-feature-body">
+            <span class="lookbook-tag">Capsule 02 &bull; Denim Studio</span>
+            <h3 class="lookbook-title">Sculpted Everyday Denim</h3>
+            <p class="lookbook-text">From high-rise wide-leg silhouettes to structured slim washes engineered for all-day movement.</p>
+            <div class="lookbook-specs">
+              <span>Soft-touch structured twill</span>
+              <span>Vintage, indigo &amp; obsidian washes</span>
+              <span>Starting from ₹699</span>
+            </div>
+            <div>
+              <a href="products.html?category=jeans" class="btn btn-outline btn-sm">Shop Denim &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- VIP Privilege Banner -->
+      <div class="vip-coupon-band reveal" style="margin-top:2rem;">
+        <div class="vip-coupon-copy">
+          <h3>First-Order Atelier Privilege &mdash; Flat 10% Savings</h3>
+          <p>Apply our verified welcome code at checkout along with complimentary shipping on orders above ₹999.</p>
+        </div>
+        <div class="vip-coupon-action">
+          <span class="coupon-code-pill">WELCOME10</span>
+          <button type="button" class="btn btn-primary btn-sm" id="copyWelcomeCouponBtn">Copy Code</button>
+          <a href="checkout.html" class="btn btn-outline btn-sm">Checkout</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Guarantees Strip -->
+  <section class="section" aria-label="Service Standards" style="padding-top:0">
+    <div class="container">
+      <div class="pillars-grid reveal">
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          </div>
+          <h3 class="pillar-title">Free Shipping Over ₹999</h3>
+          <p class="pillar-desc">Complimentary express pan-India delivery synced automatically at checkout.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <h3 class="pillar-title">Tailored Quality</h3>
+          <p class="pillar-desc">220 GSM combed cotton knits and durable wash-tested denim craftsmanship.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          </div>
+          <h3 class="pillar-title">30-Day Easy Returns</h3>
+          <p class="pillar-desc">Simple doorstep size exchanges and zero-hassle returns with tags intact.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h3 class="pillar-title">Encrypted Checkout</h3>
+          <p class="pillar-desc">Supports UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Customer Impressions -->
+  <section class="section" aria-labelledby="reviewsTitle" style="background:var(--clr-surface)">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title" id="reviewsTitle">Client <span class="text-accent">Impressions</span></h2>
+        <p class="section-subtitle">Real feedback from shoppers wearing ELEVÉ across India</p>
+      </div>
+
+      <div class="reviews-home-grid reveal">
+        <div class="review-home-card">
+          <div>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote" style="margin-top:0.75rem">"The 220 GSM fabric holds its shoulder structure even after multiple washes. Easily matches designer streetwear at twice the price."</p>
+          </div>
+          <div class="review-meta">
+            <span class="review-author">Aarav Mehta &bull; Mumbai</span>
+            <a href="product-detail.html?id=1" class="review-item-link">Men's Noir Graphic Tee</a>
+          </div>
+        </div>
+
+        <div class="review-home-card">
+          <div>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote" style="margin-top:0.75rem">"Super flattering high-rise flare fit with comfortable stretch around the waist. Arrived in 3 days with neat packaging."</p>
+          </div>
+          <div class="review-meta">
+            <span class="review-author">Ananya Desai &bull; Ahmedabad</span>
+            <a href="product-detail.html?id=17" class="review-item-link">Women's High-Rise Flare Jeans</a>
+          </div>
+        </div>
+
+        <div class="review-home-card">
+          <div>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote" style="margin-top:0.75rem">"Ordered the coordinated kids outfit for a weekend outing. Soft breathable cotton and true-to-age sizing."</p>
+          </div>
+          <div class="review-meta">
+            <span class="review-author">Priya Patel &bull; Bengaluru</span>
+            <a href="product-detail.html?id=28" class="review-item-link">Kids Daily Smiles Outfit</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -212,7 +411,7 @@
     <div class="container">
       <div class="newsletter reveal">
         <h2 class="section-title" id="nlTitle" style="margin-bottom:var(--sp-sm)">Stay <span class="text-accent">Connected</span></h2>
-        <p class="section-subtitle" style="margin-bottom:0">Subscribe to receive exclusive drops, styling tips, and 10% off your first order.</p>
+        <p class="section-subtitle" style="margin-bottom:0">Subscribe to receive seasonal capsule previews, restock alerts, and 10% off your first order.</p>
         <form class="newsletter-form" id="newsletterForm" aria-label="Newsletter signup">
           <label for="nlEmail" class="sr-only">Email address</label>
           <input type="email" id="nlEmail" placeholder="Enter your email" required aria-required="true">
@@ -228,7 +427,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">ELEVÉ</div>
-          <p class="footer-desc">Luxury streetwear for the modern individual. Every piece is designed with intent, crafted with passion.</p>
+          <p class="footer-desc">Contemporary luxury apparel engineered with refined fabrics and timeless proportion across Men, Women, and Kids.</p>
           <div class="footer-social">
             <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
             <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -252,29 +451,64 @@
           <ul class="footer-links">
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="about.html">Careers</a></li>
-            <li><a href="about.html">Press</a></li>
+            <li><a href="about.html">Craftsmanship</a></li>
+            <li><a href="products.html">Catalog</a></li>
           </ul>
         </div>
         <div>
           <h4 class="footer-heading">Support</h4>
           <ul class="footer-links">
             <li><a href="contact.html">FAQ</a></li>
-            <li><a href="contact.html">Shipping & Returns</a></li>
-            <li><a href="contact.html">Size Guide</a></li>
-            <li><a href="contact.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Shipping &amp; Returns</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="admin/index.php" onclick="if(location.protocol==='file:'){location.href='http://localhost/FINALUDPFOLDER/admin/index.php';return false;}">Admin Portal</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 ELEVÉ. All rights reserved.</p>
-        <p>Designed with ♥ for modern fashion</p>
+        <p>Designed for modern fashion &mdash; Men, Women &amp; Kids</p>
       </div>
     </div>
   </footer>
-  <script src='https://cdn.jotfor.ms/agent/embedjs/019d1b8c15967bc6a65f0d5fe22d8c95fdee/embed.js' async defer></script>
-  
 
+  <!-- Persistent Bottom Action Bar -->
+  <nav class="bottom-action-bar" id="bottomActionBar" aria-label="Persistent bottom navigation">
+    <a href="index.html" class="bottom-bar-item active" id="bottomHomeBtn">
+      <span class="bottom-bar-icon" aria-hidden="true">
+        <svg class="header-svg-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </span>
+      <span class="bottom-bar-label">Home</span>
+    </a>
+    <a href="products.html" class="bottom-bar-item" id="bottomShopBtn">
+      <span class="bottom-bar-icon" aria-hidden="true">
+        <svg class="header-svg-icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      </span>
+      <span class="bottom-bar-label">Shop</span>
+    </a>
+    <button class="bottom-bar-item" id="bottomSearchBtn" aria-label="Search">
+      <span class="bottom-bar-icon" aria-hidden="true">
+        <svg class="header-svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg>
+      </span>
+      <span class="bottom-bar-label">Search</span>
+    </button>
+    <button class="bottom-bar-item" id="bottomWishlistBtn" aria-label="Wishlist">
+      <span class="bottom-bar-icon" aria-hidden="true">
+        <svg class="header-svg-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      </span>
+      <span class="bottom-bar-label">Wishlist</span>
+      <span class="wishlist-count" aria-live="polite">0</span>
+    </button>
+    <button class="bottom-bar-item" id="bottomCartBtn" aria-label="Checkout / Cart">
+      <span class="bottom-bar-icon" aria-hidden="true">
+        <svg class="header-svg-icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </span>
+      <span class="bottom-bar-label">Checkout</span>
+      <span class="cart-count" aria-live="polite">0</span>
+    </button>
+  </nav>
+
+  <script src='https://cdn.jotfor.ms/agent/embedjs/019d1b8c15967bc6a65f0d5fe22d8c95fdee/embed.js' async defer></script>
 
   <!-- Sign Up / Sign In Modal -->
   <div class="auth-overlay" id="authOverlay" aria-hidden="true"></div>
@@ -285,7 +519,6 @@
       <h2 class="auth-title">Welcome to Luxury Fashion</h2>
       <p class="auth-subtitle">Sign in or create your account to unlock exclusive perks</p>
     </div>
-        <!-- Tabs for Sign In vs Register -->
     <div class="auth-tabs" id="authTabs">
       <button type="button" class="auth-tab active" id="tabSignInBtn">Sign In</button>
       <button type="button" class="auth-tab" id="tabRegisterBtn">Create Account</button>
@@ -374,11 +607,8 @@
     <span class="toast-message" id="toastMessage">Success!</span>
   </div>
 
-  <script src="product-data.js?v=2.1"></script>
-  <script src="product-data-extra.js?v=2.1"></script>
-  <script src="app.js?v=2.1" defer></script>
+  <script src="product-data.js?v=2.2"></script>
+  <script src="product-data-extra.js?v=2.2"></script>
+  <script src="app.js?v=2.2" defer></script>
 </body>
 </html>
-
-
-

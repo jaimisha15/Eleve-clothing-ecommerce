@@ -612,14 +612,45 @@
     const skeletonGrid = $('#skeletonGrid');
     const featuredGrid = $('#featuredGrid'); // For homepage
     
-    // Render featured products on homepage immediately
+    // Render featured products & interactive showcase tabs on homepage
     if (featuredGrid && typeof PRODUCTS !== 'undefined') {
-      const topPicks = PRODUCTS.filter(p => p.isBestSeller || p.isNewArrival);
-      const featuredProducts = topPicks.length >= 4 ? topPicks.slice(0, 8) : PRODUCTS.slice(0, 8);
-      featuredGrid.innerHTML = featuredProducts.map(createProductCard).join('');
+      const renderHomeGrid = (filterKey) => {
+        let items = PRODUCTS;
+        if (filterKey === 'new') {
+          items = PRODUCTS.filter(p => p.isNewArrival);
+        } else if (filterKey === 'bestseller') {
+          items = PRODUCTS.filter(p => p.isBestSeller);
+        } else if (filterKey === 'men' || filterKey === 'women' || filterKey === 'kids') {
+          items = PRODUCTS.filter(p => p.gender === filterKey);
+        } else {
+          const topPicks = PRODUCTS.filter(p => p.isBestSeller || p.isNewArrival);
+          items = topPicks.length >= 4 ? topPicks : PRODUCTS;
+        }
+        const slice = items.slice(0, 8);
+        featuredGrid.innerHTML = slice.map(createProductCard).join('');
+        // Ensure cards become visible immediately on tab switch
+        featuredGrid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        featuredGrid.style.display = '';
+        initTiltCards();
+      };
+
+      renderHomeGrid('featured');
       if (skeletonGrid) skeletonGrid.style.display = 'none';
-      featuredGrid.style.display = '';
-      initTiltCards();
+
+      const showcaseTabs = $$('#showcaseTabs .showcase-tab');
+      if (showcaseTabs.length) {
+        showcaseTabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            showcaseTabs.forEach(t => {
+              t.classList.remove('active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            renderHomeGrid(tab.dataset.tab || 'featured');
+          });
+        });
+      }
       initScrollReveal();
     }
 
@@ -1627,7 +1658,7 @@
           const data = await res.json();
           if (data.success) {
             closeAuth();
-            showToast(data.message || `Account created successfully! ?`, 'success');
+            showToast(data.message || `Account created successfully! ✓`, 'success');
             setTimeout(() => location.reload(), 800);
           } else {
             showToast(data.message || 'Registration failed', 'error');
@@ -1765,6 +1796,20 @@
     safeRun(initContactForm, 'initContactForm');
     safeRun(initParallax, 'initParallax');
     safeRun(initHeroCursorEffect, 'initHeroCursorEffect');
+
+    const copyBtn = $('#copyWelcomeCouponBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const code = 'WELCOME10';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(() => {});
+        }
+        showToast('Coupon WELCOME10 copied! Apply at checkout for 10% off.', 'success');
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = old; }, 2000);
+      });
+    }
   }
 
   // Run when DOM is ready
