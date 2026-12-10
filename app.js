@@ -1464,7 +1464,7 @@
         const isCross = url.startsWith('http') && !url.startsWith(window.location.origin);
         const res = await fetch(url, {
           ...options,
-          credentials: isCross ? 'include' : 'same-origin'
+          credentials: (isCross && window.location.protocol !== 'file:') ? 'include' : (isCross ? 'omit' : 'same-origin')
         });
         const text = await res.text();
         // If static server returned raw PHP source, try next candidate
@@ -1792,8 +1792,17 @@
       }
     }, true);
   }
-  // Immediately register smart links listener
+  // Immediately register smart links listener & auto-promote file:// to Apache localhost if running
   initSmartPhpLinks();
+  if (window.location.protocol === 'file:' || window.location.port === '5500' || window.location.port === '3000') {
+    const curPage = window.location.pathname.split('/').pop() || 'index.html';
+    const curQuery = window.location.search || '';
+    fetch('http://localhost/ELEVE_Clothing_Store_Final/php/auth.php?action=check', { mode: 'no-cors' })
+      .then(() => {
+        window.location.replace('http://localhost/ELEVE_Clothing_Store_Final/' + curPage + curQuery);
+      })
+      .catch(() => {});
+  }
 
   /* ---------- Initialize Everything ---------- */
   function init() {
