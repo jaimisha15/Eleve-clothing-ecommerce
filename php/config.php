@@ -14,7 +14,8 @@ if (!defined('SITE_URL')) {
     $host  = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $uri   = $_SERVER['SCRIPT_NAME'] ?? '';
     $parts = explode('/', trim($uri, '/'));
-    $folder = (!empty($parts[0]) && $parts[0] !== 'admin' && $parts[0] !== 'php' && strpos($parts[0], '.php') === false) ? '/' . $parts[0] : '/FINALUDPFOLDER';
+    $dirName = basename(dirname(__DIR__));
+    $folder = (!empty($parts[0]) && $parts[0] !== 'admin' && $parts[0] !== 'php' && strpos($parts[0], '.php') === false) ? '/' . $parts[0] : '/' . $dirName;
     define('SITE_URL', $proto . $host . $folder);
 }
 define('ADMIN_EMAIL', 'admin@gmail.com');

@@ -1441,7 +1441,45 @@
     }
   }
 
-    /* ---------- Auth Modal (PHP Backend) ---------- */
+  /* ---------- API Helper (works across Apache folders, Live Server, or file://) ---------- */
+  function isNonPhpOrigin() {
+    return window.location.protocol === 'file:' ||
+      window.location.port === '5500' ||
+      window.location.port === '3000' ||
+      window.location.port === '8080';
+  }
+
+  async function phpFetchJson(relPath, options = {}) {
+    const clean = relPath.replace(/^\.\//, '').replace(/^\//, '');
+    const candidates = isNonPhpOrigin()
+      ? [
+          `http://localhost/ELEVE_Clothing_Store_Final/${clean}`,
+          `http://localhost/FINALUDPFOLDER/${clean}`
+        ]
+      : [clean, `http://localhost/ELEVE_Clothing_Store_Final/${clean}`];
+
+    let lastErr = null;
+    for (const url of candidates) {
+      try {
+        const isCross = url.startsWith('http') && !url.startsWith(window.location.origin);
+        const res = await fetch(url, {
+          ...options,
+          credentials: isCross ? 'include' : 'same-origin'
+        });
+        const text = await res.text();
+        // If static server returned raw PHP source, try next candidate
+        if (text.trim().startsWith('<?php')) {
+          throw new Error('Static server did not execute PHP');
+        }
+        return JSON.parse(text);
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error('Unable to reach PHP server');
+  }
+
+  /* ---------- Auth Modal (PHP Backend) ---------- */
   function initAuthModal() {
     const authBtn     = $('#authBtn');
     const authOverlay = $('#authOverlay');
@@ -1457,7 +1495,7 @@
     let currentUser = null;
 
     // Check auth status (only customer user accounts change the login button, never admin)
-    fetch('php/auth.php?action=check').then(r => r.json()).then(data => {
+    phpFetchJson('php/auth.php?action=check').then(data => {
       if (data.logged_in && data.user) {
         if (data.user.role === 'user') {
           currentUser = data.user;
@@ -1541,8 +1579,7 @@
         `;
 
         // Load user orders from history API
-        fetch('php/orders.php?action=history')
-          .then(r => r.json())
+        phpFetchJson('php/orders.php?action=history')
           .then(d => {
             const listEl = document.getElementById('userOrdersList');
             if (!listEl) return;
@@ -1571,7 +1608,7 @@
         const btnLogout = $('#btnLogoutAction');
         if (btnLogout) {
           btnLogout.addEventListener('click', () => {
-            fetch('php/auth.php?action=logout').then(() => location.reload());
+            phpFetchJson('php/auth.php?action=logout').finally(() => location.reload());
           });
         }
       }
@@ -1613,13 +1650,13 @@
         fd.append('password', passVal);
 
         try {
-          const res  = await fetch('php/auth.php', { method: 'POST', body: fd });
-          const data = await res.json();
+          const data = await phpFetchJson('php/auth.php', { method: 'POST', body: fd });
           if (data.success) {
             closeAuth();
             showToast(data.message || 'Login successful!', 'success');
             if (isAdminCreds || data.is_admin || (data.user && data.user.role === 'admin')) {
-              window.location.href = data.redirect || 'admin/index.php';
+              const target = data.redirect || 'admin/index.php';
+              window.location.href = isNonPhpOrigin() ? `http://localhost/ELEVE_Clothing_Store_Final/${target}` : target;
             } else {
               setTimeout(() => location.reload(), 400);
             }
@@ -1627,7 +1664,7 @@
             showToast(data.message || 'Invalid credentials', 'error');
           }
         } catch (err) {
-          showToast('Connection error. Please try again.', 'error');
+          showToast('Connection error. Open site via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL running.', 'error');
         }
       });
     }
@@ -1654,8 +1691,7 @@
         fd.append('password', passVal);
 
         try {
-          const res  = await fetch('php/auth.php', { method: 'POST', body: fd });
-          const data = await res.json();
+          const data = await phpFetchJson('php/auth.php', { method: 'POST', body: fd });
           if (data.success) {
             closeAuth();
             showToast(data.message || `Account created successfully! ✓`, 'success');
@@ -1664,7 +1700,7 @@
             showToast(data.message || 'Registration failed', 'error');
           }
         } catch (err) {
-          showToast('Connection error during registration.', 'error');
+          showToast('Connection error. Open site via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL running.', 'error');
         }
       });
     }
@@ -1746,7 +1782,7 @@
           cleanPath = 'admin/index.php';
         }
 
-        const targetUrl = 'http://localhost/FINALUDPFOLDER/' + cleanPath;
+        const targetUrl = 'http://localhost/ELEVE_Clothing_Store_Final/' + cleanPath;
         if (typeof showToast === 'function') {
           showToast('Opening ' + cleanPath + ' on local server...', 'info');
         }
