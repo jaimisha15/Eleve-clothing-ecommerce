@@ -1506,8 +1506,24 @@
       }
     }).catch(() => {});
 
+    const inlineAlert = $('#authInlineAlert');
+
+    function setAuthAlert(msg, type = 'error') {
+      if (inlineAlert) {
+        if (!msg) {
+          inlineAlert.textContent = '';
+          inlineAlert.className = 'auth-inline-alert';
+        } else {
+          inlineAlert.textContent = msg;
+          inlineAlert.className = `auth-inline-alert show ${type}`;
+        }
+      }
+      if (msg) showToast(msg, type);
+    }
+
     function openAuth() {
       if (!authModal || !authOverlay) return;
+      setAuthAlert('');
       if (currentUser && currentUser.role === 'user') {
         showAccountView(currentUser);
       } else {
@@ -1520,12 +1536,14 @@
 
     function closeAuth() {
       if (!authModal || !authOverlay) return;
+      setAuthAlert('');
       authOverlay.classList.remove('open'); authModal.classList.remove('open');
       authModal.setAttribute('aria-hidden','true'); authOverlay.setAttribute('aria-hidden','true');
       document.body.style.overflow = '';
     }
 
     function showSignInTab() {
+      setAuthAlert('');
       if (loginForm) loginForm.style.display = 'block';
       if (regForm)   regForm.style.display = 'none';
       if (tabSignIn) tabSignIn.classList.add('active');
@@ -1533,6 +1551,7 @@
     }
 
     function showRegisterTab() {
+      setAuthAlert('');
       if (loginForm) loginForm.style.display = 'none';
       if (regForm)   regForm.style.display = 'block';
       if (tabSignIn) tabSignIn.classList.remove('active');
@@ -1630,15 +1649,22 @@
 
     // Handle Login Form Submission
     if (loginForm) {
+      loginForm.setAttribute('novalidate', 'true');
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        setAuthAlert('');
         const emailInput = $('#authEmail');
         const passInput  = $('#authPassword');
+        const submitBtn  = loginForm.querySelector('button[type="submit"]');
         const emailVal   = emailInput ? emailInput.value.trim() : '';
         const passVal    = passInput ? passInput.value.trim() : '';
 
         if (!emailVal || !passVal) {
-          showToast('Please enter both email and password', 'error');
+          setAuthAlert('Please enter both email and password.', 'error');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setAuthAlert('Please enter a valid email address.', 'error');
           return;
         }
 
@@ -1649,37 +1675,54 @@
         fd.append('email', emailVal);
         fd.append('password', passVal);
 
+        const oldLabel = submitBtn ? submitBtn.textContent : 'Sign In';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Signing in...'; }
+
         try {
           const data = await phpFetchJson('php/auth.php', { method: 'POST', body: fd });
           if (data.success) {
-            closeAuth();
-            showToast(data.message || 'Login successful!', 'success');
+            setAuthAlert(data.message || 'Login successful!', 'success');
             if (isAdminCreds || data.is_admin || (data.user && data.user.role === 'admin')) {
               const target = data.redirect || 'admin/index.php';
-              window.location.href = isNonPhpOrigin() ? `http://localhost/ELEVE_Clothing_Store_Final/${target}` : target;
+              setTimeout(() => {
+                window.location.href = isNonPhpOrigin() ? `http://localhost/ELEVE_Clothing_Store_Final/${target}` : target;
+              }, 350);
             } else {
-              setTimeout(() => location.reload(), 400);
+              setTimeout(() => location.reload(), 500);
             }
           } else {
-            showToast(data.message || 'Invalid credentials', 'error');
+            setAuthAlert(data.message || 'Invalid email or password.', 'error');
           }
         } catch (err) {
-          showToast('Connection error. Open site via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL running.', 'error');
+          setAuthAlert('Cannot reach server. Open via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL started.', 'error');
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = oldLabel; }
         }
       });
     }
 
     // Handle Registration Form Submission
     if (regForm) {
+      regForm.setAttribute('novalidate', 'true');
       regForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        setAuthAlert('');
+        const submitBtn = regForm.querySelector('button[type="submit"]');
         const nameVal  = $('#regName')?.value.trim() || '';
         const emailVal = $('#regEmail')?.value.trim() || '';
         const phoneVal = $('#regPhone')?.value.trim() || '';
         const passVal  = $('#regPassword')?.value.trim() || '';
 
         if (!nameVal || !emailVal || !passVal) {
-          showToast('Name, email and password are required', 'error');
+          setAuthAlert('Name, email, and password are required.', 'error');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setAuthAlert('Please enter a valid email address.', 'error');
+          return;
+        }
+        if (passVal.length < 3) {
+          setAuthAlert('Password must be at least 3 characters long.', 'error');
           return;
         }
 
@@ -1690,20 +1733,42 @@
         fd.append('phone', phoneVal);
         fd.append('password', passVal);
 
+        const oldLabel = submitBtn ? submitBtn.textContent : 'Create Account';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating account...'; }
+
         try {
           const data = await phpFetchJson('php/auth.php', { method: 'POST', body: fd });
           if (data.success) {
-            closeAuth();
-            showToast(data.message || `Account created successfully! ✓`, 'success');
-            setTimeout(() => location.reload(), 800);
+            setAuthAlert(data.message || 'Account created successfully! ✓', 'success');
+            setTimeout(() => location.reload(), 700);
           } else {
-            showToast(data.message || 'Registration failed', 'error');
+            setAuthAlert(data.message || 'Registration failed. Please check your details.', 'error');
           }
         } catch (err) {
-          showToast('Connection error. Open site via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL running.', 'error');
+          setAuthAlert('Cannot reach server. Open via http://localhost/ELEVE_Clothing_Store_Final/ with XAMPP Apache & MySQL started.', 'error');
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = oldLabel; }
         }
       });
     }
+  }
+
+  /* ---------- Password Eye Visibility Toggle ---------- */
+  function initPasswordToggles() {
+    const eyeOpen = '<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    const eyeOff  = '<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-pass-btn');
+      if (!btn) return;
+      const targetId = btn.getAttribute('data-toggle-pass');
+      const input = targetId ? document.getElementById(targetId) : btn.parentElement?.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      btn.innerHTML = show ? eyeOff : eyeOpen;
+    });
   }
 
   /* ---------- Bottom Persistent Bar Interactions ---------- */
@@ -1823,6 +1888,7 @@
     safeRun(initWishlistFlyout, 'initWishlistFlyout');
     safeRun(initSearch, 'initSearch');
     safeRun(initAuthModal, 'initAuthModal');
+    safeRun(initPasswordToggles, 'initPasswordToggles');
     safeRun(initBottomNav, 'initBottomNav');
     safeRun(initQuickAdd, 'initQuickAdd');
     safeRun(initProductDetail, 'initProductDetail');

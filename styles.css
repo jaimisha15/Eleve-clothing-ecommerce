@@ -782,10 +782,12 @@ body:has(.bottom-action-bar) {
     left: 50%;
     transform: translate(-50%, -45%);
     width: min(440px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
     background: var(--clr-surface);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-md);
-    padding: var(--sp-xl);
+    padding: 2rem 1.75rem;
     z-index: 2501;
     opacity: 0;
     visibility: hidden;
@@ -929,6 +931,65 @@ body:has(.bottom-action-bar) {
     color: var(--clr-accent);
     text-decoration: underline;
     margin: 0 .35rem;
+}
+.password-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-input-wrap .form-control {
+    padding-right: 2.75rem;
+}
+.toggle-pass-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+.toggle-pass-btn:hover {
+    color: var(--clr-accent);
+    background: rgba(201, 169, 110, 0.12);
+}
+.toggle-pass-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.auth-inline-alert {
+    display: none;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+    line-height: 1.4;
+}
+.auth-inline-alert.show {
+    display: block;
+}
+.auth-inline-alert.error {
+    background: rgba(231, 76, 60, 0.14);
+    border: 1px solid rgba(231, 76, 60, 0.45);
+    color: #ff8075;
+}
+.auth-inline-alert.success {
+    background: rgba(46, 204, 113, 0.14);
+    border: 1px solid rgba(46, 204, 113, 0.45);
+    color: #5ee394;
 }
 
 /* Mobile Nav */

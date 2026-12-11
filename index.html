@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>É</text></svg>">
   <title>ELEVÉ &mdash; Luxury Wear</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2.4">
 </head>
 <body>
   <!-- Page Loader -->
@@ -333,6 +333,8 @@
       <button type="button" class="auth-tab" id="tabRegisterBtn">Create Account</button>
     </div>
 
+    <div class="auth-inline-alert" id="authInlineAlert" role="alert"></div>
+
     <!-- Sign In Form -->
     <form class="auth-form" id="authForm">
       <div class="form-group">
@@ -341,7 +343,7 @@
       </div>
       <div class="form-group">
         <label for="authPassword">Password</label>
-        <input type="password" id="authPassword" class="form-control" placeholder="••••••••" required>
+        <div class="password-input-wrap"><input type="password" id="authPassword" class="form-control" placeholder="••••••••" required><button type="button" class="toggle-pass-btn" data-toggle-pass="authPassword" aria-label="Show password" title="Show / Hide Password"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%">Sign In</button>
       <div class="auth-divider"><span>OR</span></div>
@@ -368,7 +370,7 @@
       </div>
       <div class="form-group">
         <label for="regPassword">Password</label>
-        <input type="password" id="regPassword" class="form-control" placeholder="At least 3 characters" required>
+        <div class="password-input-wrap"><input type="password" id="regPassword" class="form-control" placeholder="At least 3 characters" required><button type="button" class="toggle-pass-btn" data-toggle-pass="regPassword" aria-label="Show password" title="Show / Hide Password"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
       <div class="auth-full-links">
@@ -416,8 +418,8 @@
     <span class="toast-message" id="toastMessage">Success!</span>
   </div>
 
-  <script src="product-data.js?v=2.3"></script>
-  <script src="product-data-extra.js?v=2.3"></script>
-  <script src="app.js?v=2.3" defer></script>
+  <script src="product-data.js?v=2.4"></script>
+  <script src="product-data-extra.js?v=2.4"></script>
+  <script src="app.js?v=2.4" defer></script>
 </body>
 </html>
